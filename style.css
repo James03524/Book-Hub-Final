@@ -1,0 +1,202 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+/* BODY WITH BACKGROUND IMAGE */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+
+    background: url("book\ shelf.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    color: #333;
+    min-height: 100vh;
+}
+
+/* DARK OVERLAY (for readability) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+/* LOGIN */
+.login-container {
+    width: 300px;
+    margin: 100px auto;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.login-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.login-container button {
+    padding: 10px 20px;
+    border: none;
+    background: #2575fc;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    background: #1a5ed8;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    margin: 30px auto;
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.top-bar input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.top-bar button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #2575fc;
+    color: white;
+}
+
+.top-bar button:hover {
+    background: #1a5ed8;
+}
+
+/* FORM */
+.form-section input {
+    display: block;
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.submit-btn {
+    padding: 10px;
+    width: 100%;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #218838;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #2575fc;
+    color: white;
+}
+
+tr:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+/* TABLE BUTTON */
+td button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    background: #ffc107;
+    cursor: pointer;
+}
+
+td button:hover {
+    background: #e0a800;
+}
+
+/* DARK MODE */
+.dark {
+    color: white;
+}
+
+.dark::before {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.dark .container,
+.dark .login-container {
+    background: rgba(30, 30, 30, 0.9);
+    color: white;
+}
+
+.dark input {
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+}
+
+.dark th {
+    background: #444;
+}
+
+.dark tr:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .top-bar {
+        flex-direction: column;
+    }
+
+    .top-bar input {
+        width: 100%;
+    }
+}

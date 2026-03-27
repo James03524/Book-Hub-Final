@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Management System</title>
+
+<!-- Link to external CSS file -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="login-page" class="login-container">
+
+    <!-- Login title -->
+    <h2>📚 Book Hub Login</h2>
+
+    <!-- Username input -->
+    <input type="text" id="username" placeholder="Username">
+
+    <!-- Password input -->
+    <input type="password" id="password" placeholder="Password">
+
+    <!-- Login button calls login() function -->
+    <button onclick="login()">Login</button>
+
+</div>
+
+
+<!-- ================= LIBRARY PAGE ================= -->
+<!-- Hidden by default until login succeeds -->
+<div id="library-page" style="display:none;">
+
+<div class="container">
+
+<!-- Main title -->
+<h1>📚 Book Hub</h1>
+
+<div class="top-bar">
+
+<!-- Search input triggers searchBook() every key press -->
+<input type="text" id="search" placeholder="Search book..." onkeyup="searchBook()">
+
+<!-- Toggle dark mode -->
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<!-- Logout button -->
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<!-- ================= ADD BOOK FORM ================= -->
+<div class="form-section">
+
+<h2>Add New Book</h2>
+
+<!-- Book ID input -->
+<input type="text" id="bookID" placeholder="Book ID">
+
+<!-- Book title input -->
+<input type="text" id="title" placeholder="Book Title">
+
+<!-- Author input -->
+<input type="text" id="author" placeholder="Author">
+
+<!-- Button that adds book -->
+<button class="submit-btn" onclick="addBook()">Add Book</button>
+
+</div>
+
+
+<!-- ================= BOOK TABLE ================= -->
+<div class="book-list">
+
+<h2>Library Books</h2>
+
+<table id="bookTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Author</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+<!-- Books will be inserted here dynamically using JavaScript -->
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+</div>
+
+
+
+<script>
+
+// Array that stores all books
+let books = [];
+
+
+// ================= LOGIN FUNCTION =================
+function login()
+{
+    // Get username value from input
+    let user = document.getElementById("username").value;
+
+    // Get password value
+    let pass = document.getElementById("password").value;
+
+    // Check if credentials match
+    if(user==="admin" && pass==="1234")
+    {
+        // Hide login page
+        document.getElementById("login-page").style.display="none";
+
+        // Show library page
+        document.getElementById("library-page").style.display="block";
+    }
+    else
+    {
+        // Show error message if login fails
+        alert("Invalid Login");
+    }
+}
+
+
+// ================= LOGOUT FUNCTION =================
+function logout()
+{
+    // Hide library
+    document.getElementById("library-page").style.display="none";
+
+    // Show login page again
+    document.getElementById("login-page").style.display="block";
+}
+
+
+// ================= ADD BOOK FUNCTION =================
+function addBook()
+{
+    // Get values from inputs
+    let id=document.getElementById("bookID").value;
+    let title=document.getElementById("title").value;
+    let author=document.getElementById("author").value;
+
+    // Check if any field is empty
+    if(id=="" || title=="" || author=="")
+    {
+        alert("Fill all fields");
+        return; // stop function
+    }
+
+    // Create book object
+    let book={
+        id:id,              // book ID
+        title:title,        // book title
+        author:author,      // author name
+        status:"Available"  // default status
+    };
+
+    // Add book object to books array
+    books.push(book);
+
+    // Refresh table display
+    displayBooks();
+
+    // Clear input fields after adding
+    document.getElementById("bookID").value="";
+    document.getElementById("title").value="";
+    document.getElementById("author").value="";
+}
+
+
+// ================= DISPLAY BOOKS =================
+function displayBooks()
+{
+    // Select table body
+    let table=document.querySelector("#bookTable tbody");
+
+    // Clear table first
+    table.innerHTML="";
+
+    // Loop through all books
+    books.forEach((book,index)=>{
+
+        // Create table row using template string
+        let row=`
+        <tr>
+        <td>${book.id}</td>
+        <td>${book.title}</td>
+        <td>${book.author}</td>
+        <td>${book.status}</td>
+        <td>
+
+        <!-- Button to borrow or return -->
+        <button onclick="toggleBorrow(${index})">
+
+        ${book.status==="Available" ? "Borrow":"Return"}
+
+        </button>
+
+        </td>
+        </tr>
+        `;
+
+        // Insert row into table
+        table.innerHTML+=row;
+    });
+
+}
+
+
+// ================= BORROW / RETURN FUNCTION =================
+function toggleBorrow(index)
+{
+    // If book is available → mark borrowed
+    if(books[index].status==="Available")
+        books[index].status="Borrowed";
+
+    // If book is borrowed → mark available
+    else
+        books[index].status="Available";
+
+    // Refresh display
+    displayBooks();
+}
+
+
+// ================= SEARCH FUNCTION =================
+function searchBook()
+{
+    // Get search input text
+    let input=document.getElementById("search").value.toLowerCase();
+
+    // Get all table rows
+    let rows=document.querySelectorAll("#bookTable tbody tr");
+
+    rows.forEach(row=>{
+
+        // Get text of row
+        let text=row.innerText.toLowerCase();
+
+        // If text contains search input → show row
+        if(text.includes(input))
+            row.style.display="";
+
+        // Otherwise hide row
+        else
+            row.style.display="none";
+
+    });
+
+}
+
+
+// ================= DARK MODE FUNCTION =================
+function toggleDarkMode()
+{
+    // Toggle dark class on body
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
